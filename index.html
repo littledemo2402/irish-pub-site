@@ -130,6 +130,14 @@ a.fact{transition:transform .15s}a.fact:hover{transform:translateY(-2px)}
 a.card.lk{transition:border-color .15s,transform .15s}a.card.lk:hover,a.card.lk:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
 .more{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--gold);font-weight:700;text-decoration:none}
+.mus{position:fixed;left:16px;bottom:16px;z-index:25;display:inline-flex;align-items:center;gap:10px;min-height:48px;max-width:calc(100vw - 32px);padding:8px 18px 8px 10px;border-radius:999px;border:2px solid var(--gold);background:rgba(8,28,22,.95);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.mus .mi{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1b1404;font-size:18px}
+.mus[aria-pressed=true] .mi{animation:pulse 1.6s ease-in-out infinite}
+#must{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ytp{position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.mus[aria-pressed=true] .mi{animation:none}}
+@media(max-width:700px){.mus{bottom:76px;left:10px;font-size:15px}}
 [hidden]{display:none!important}
 section.band.view{min-height:calc(100vh - 150px)}
 nav a.l[aria-current=page]{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
@@ -331,6 +339,8 @@ footer{background:var(--deep);color:var(--mut);font-size:17px;border-top:1px sol
 </form>
 </div></section>
 
+<button type="button" class="mus" id="mus" hidden aria-pressed="false"><span class="mi" aria-hidden="true">♫</span><span id="must"></span></button>
+<div id="ytp" aria-hidden="true"></div>
 <div class="callbar"><a class="btn" href="tel:+40353411040">Sună</a><a class="btn o" href="#contact">Rezervă</a><a class="btn o" href="https://m.me/irishpubtgjiu">Messenger</a></div>
 <div class="lb" id="lb" hidden><img id="lbi" alt=""><button type="button" id="lbx" aria-label="Închide">×</button></div>
 <footer class="band"><div class="wrap two">
@@ -415,6 +425,26 @@ const V=['acasa','despre','meniu','evenimente','muzica-live','sport','weekend','
 const route=()=>{const h=location.hash.slice(1);const sm=h.match(/^(mancare|bauturi)-(\d+)$/);let id=V.includes(h)?h:'acasa';if(sm){id='meniu';const g=GK[sm[1]];setG(g);const k=Object.keys(G2[g])[+sm[2]-1];if(k)show(k)}V.forEach(v=>{const el=document.getElementById(v);if(el)el.hidden=v!==id});const nid=['muzica-live','sport','weekend','petreceri'].includes(id)?'evenimente':id;document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+nid)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 }
+/* Muzică de fundal: playlist YouTube oficial. Browserele nu permit sunet fără o interacțiune, așa că pornește la primul clic sau atingere. */
+{const EN=document.documentElement.lang==='en';
+const PL=[["The Rumjacks – An Irish Pub Song",["uDYe4HxRA3Y","cyyYYhm2yzQ","-_rJGvCqink"]],["Flogging Molly – Drunken Lullabies",["89NjEeHku8o"]],["Dropkick Murphys – I'm Shipping Up to Boston",["x-64CaD8GXw","pMgHX2dhVlE"]],["The Pogues – Dirty Old Town",["WNbj-fDFgD8","T8BrSaBm7Ds"]],["The Dubliners – Whiskey in the Jar",["L__TrWhq4Uk","2okSz2v607g"]]];
+const btn=document.getElementById('mus'),lab=document.getElementById('must');
+let off=false;try{off=localStorage.getItem('pub-music')==='off'}catch(_){}
+let pl=null,ready=false,playing=false,si=0,vi=0,started=false;
+const label=()=>{btn.setAttribute('aria-pressed',playing);lab.textContent=playing?PL[si][0]:(EN?'Play music':'Pornește muzica')};
+const load=()=>{if(!ready)return;pl.loadVideoById(PL[si][1][vi]);pl.setVolume(45)};
+const next=()=>{si=(si+1)%PL.length;vi=0;load()};
+const start=()=>{if(!ready)return;started=true;playing=true;load();label()};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('ytp',{width:1,height:1,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:0,rel:0},events:{
+ onReady:()=>{ready=true;btn.hidden=false;label()},
+ onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)next();if(e.data===YT.PlayerState.PLAYING){playing=true;label()}},
+ onError:()=>{vi++;if(vi<PL[si][1].length)load();else next()}}})};
+btn.addEventListener('click',e=>{e.stopPropagation();if(!ready)return;
+ document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(playing){pl.pauseVideo();playing=false;off=true}else{off=false;if(started)pl.playVideo();else start();playing=true}
+ try{localStorage.setItem('pub-music',off?'off':'on')}catch(_){}label()});
+const first=e=>{if(btn.contains(e.target))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!off&&!started)start()};
+document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);}
 </script>
 </body>
 </html>
