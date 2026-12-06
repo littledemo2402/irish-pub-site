@@ -454,7 +454,7 @@ btn.addEventListener('click',e=>{e.stopPropagation();if(!ready)return;
  document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(playing){pl.pauseVideo();playing=false;off=true}else{off=false;if(started)pl.playVideo();else start();playing=true}
  try{localStorage.setItem('pub-music',off?'off':'on')}catch(_){}label()});
 const first=e=>{if(btn.contains(e.target)||document.getElementById('splash').contains(e.target))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!off&&!started)start()};
-const sp=document.getElementById('splash');let seen=false;try{seen=sessionStorage.getItem('pub-welcome')==='1'}catch(_){}
+const sp=document.getElementById('splash');let seen=false;
 const spClose=m=>{sp.hidden=true;try{sessionStorage.setItem('pub-welcome','1')}catch(_){}document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(m){off=false;try{localStorage.setItem('pub-music','on')}catch(_){}start()}else{off=true}};
 if(!seen){sp.hidden=false;document.getElementById('spgo').focus();document.getElementById('spgo').addEventListener('click',()=>spClose(true));document.getElementById('spno').addEventListener('click',()=>spClose(false))}
 
