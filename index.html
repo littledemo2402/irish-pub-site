@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a2716">
 <link rel="icon" href="logo-sm.webp" type="image/webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Irish Pub Târgu Jiu","url":"https://irish-pub.ro/","image":"https://irish-pub.ro/logo.webp","telephone":"+40353411040","servesCuisine":["Irlandeză","Românească","Pizza"],"acceptsReservations":true,"address":{"@type":"PostalAddress","streetAddress":"Calea Eroilor 1A","addressLocality":"Târgu Jiu","addressRegion":"Gorj","addressCountry":"RO"},"sameAs":["https://www.facebook.com/irishpubtgjiu","https://www.instagram.com/irishpub_targujiu","https://www.tiktok.com/@irishpub_targujiu8"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Irish Pub Târgu Jiu","url":"https://irish-pub.ro/","image":"https://irish-pub.ro/logo.webp","telephone":"+40353411040","servesCuisine":["Irlandeză","Românească","Pizza"],"acceptsReservations":true,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"01:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"10:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"01:00"}],"address":{"@type":"PostalAddress","streetAddress":"Calea Eroilor 1A","addressLocality":"Târgu Jiu","addressRegion":"Gorj","addressCountry":"RO"},"sameAs":["https://www.facebook.com/irishpubtgjiu","https://www.instagram.com/irishpub_targujiu","https://www.tiktok.com/@irishpub_targujiu8"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -112,6 +112,9 @@ iframe.map{width:100%;aspect-ratio:16/10;border:0;border-radius:14px;background:
 .lb img{max-width:100%;max-height:86vh;border-radius:10px}
 .lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--deep);color:var(--ink);font-size:22px;cursor:pointer}
 .gal img{cursor:zoom-in}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--bg2);margin:0 0 12px}
+.open::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,#9aa)}
+.open.on{--dot:#4cd07a}.open.off{--dot:#e0642a}
 [hidden]{display:none!important}
 section.band.view{min-height:calc(100vh - 150px)}
 nav a.l[aria-current=page]{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
@@ -204,7 +207,9 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <section class="band dk view" id="program"><div class="wrap two">
 <div>
 <h2>Program</h2>
-<p>Pentru programul de azi și rezervări, sună-ne la <a href="tel:+40353411040">0353 411 040</a> sau scrie-ne pe <a href="https://m.me/irishpubtgjiu">Messenger</a>.</p>
+<p class="open" id="open"></p>
+<table id="hrs"></table>
+<p class="note">Pentru rezervări sună-ne la <a href="tel:+40353411040">0353 411 040</a> sau scrie-ne pe <a href="https://m.me/irishpubtgjiu">Messenger</a>.</p>
 </div>
 <div>
 <h2>Cum ne găsești</h2>
@@ -240,7 +245,7 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <div class="callbar"><a class="btn" href="tel:+40353411040">Sună</a><a class="btn o" href="#contact">Rezervă</a><a class="btn o" href="https://m.me/irishpubtgjiu">Messenger</a></div>
 <div class="lb" id="lb" hidden><img id="lbi" alt=""><button type="button" id="lbx" aria-label="Închide">×</button></div>
 <footer class="band"><div class="wrap two">
-<div><span class="brand" style="font-size:20px"><img src="logo-sm.webp" alt="">Irish Pub Târgu Jiu</span><p>Calea Eroilor 1A, Târgu Jiu · <a href="tel:+40353411040">0353 411 040</a> · irish-pub.ro<br>Consumul de alcool este interzis minorilor sub 18 ani. Bea responsabil.</p></div>
+<div><span class="brand" style="font-size:20px"><img src="logo-sm.webp" alt="">Irish Pub Târgu Jiu</span><p>Calea Eroilor 1A, Târgu Jiu · <a href="tel:+40353411040">0353 411 040</a> · irish-pub.ro<br>Luni–Joi 09:00–01:00 · Vineri–Sâmbătă 10:00–02:00 · Duminică 10:00–01:00<br>Consumul de alcool este interzis minorilor sub 18 ani. Bea responsabil.</p></div>
 <div><p><a href="https://www.facebook.com/irishpubtgjiu">Facebook</a> · <a href="https://www.instagram.com/irishpub_targujiu">Instagram</a> · <a href="https://www.tiktok.com/@irishpub_targujiu8">TikTok</a></p><p>© <span id="yr"></span> Irish Pub Târgu Jiu. Toate drepturile rezervate.</p></div>
 </div></footer>
 
@@ -297,6 +302,14 @@ const cd=()=>{const t=new Date();t.setHours(0,0,0,0);let y=t.getFullYear(),d=new
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 gal.addEventListener('click',e=>{if(e.target.tagName==='IMG'){lbi.src=e.target.src;lbi.alt=e.target.alt;lb.hidden=false}});
 const lbc=()=>{lb.hidden=true;lbi.src=''};document.getElementById('lbx').onclick=lbc;lb.addEventListener('click',e=>{if(e.target===lb)lbc()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lbc()});
+const H=[["Luni",9,25],["Marți",9,25],["Miercuri",9,25],["Joi",9,25],["Vineri",10,26],["Sâmbătă",10,26],["Duminică",10,25]];
+const fmt=h=>String(h%24).padStart(2,'0')+':00';
+const hrsT=()=>{const now=new Date(),di=(now.getDay()+6)%7,hr=now.getHours()+now.getMinutes()/60;
+document.getElementById('hrs').innerHTML=H.map(([d,o,c],i)=>`<tr class="${i===di?'today':''}"><td>${d}${i===di?' (azi)':''}</td><td>${fmt(o)} – ${fmt(c)}</td></tr>`).join('');
+const y=H[(di+6)%7],t=H[di];let open=false,until='';
+if(hr<y[2]-24){open=true;until=fmt(y[2])}else if(hr>=t[1]){open=true;until=fmt(t[2])}
+const el=document.getElementById('open');el.className='open '+(open?'on':'off');el.textContent=open?`Deschis acum, până la ${until}`:`Închis acum. Deschidem azi la ${fmt(t[1])}`};
+hrsT();setInterval(hrsT,60000);
 const GK={mancare:'Mâncare',bauturi:'Băuturi'};
 document.getElementById('ddm').innerHTML=Object.entries(GK).map(([g,t])=>`<div><b>${t}</b>${Object.keys(G2[t]).map((k,i)=>`<a href="#${g}-${i+1}">${k}</a>`).join('')}</div>`).join('');
 document.getElementById('ddm').addEventListener('click',e=>{if(e.target.tagName==='A')e.target.blur()});
