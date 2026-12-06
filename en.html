@@ -138,6 +138,15 @@ a.card.lk{transition:border-color .15s,transform .15s}a.card.lk:hover,a.card.lk:
 @keyframes pulse{50%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.mus[aria-pressed=true] .mi{animation:none}}
 @media(max-width:700px){.mus{bottom:76px;left:10px;font-size:15px}}
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(15,58,34,.92),rgba(2,23,15,.97)),url("img/fundal-irish-pub-2560x1440.jpg") center/cover}
+.splash-in{text-align:center;max-width:520px}
+.splash-in img{width:min(240px,55vw);height:auto;border-radius:50%;background:var(--cream);box-shadow:0 0 0 6px var(--gold),0 24px 60px rgba(0,0,0,.5);animation:pop .6s ease-out}
+.splash-in h2{font-size:clamp(38px,8vw,64px);margin:24px 0 6px;color:var(--ink)}
+.splash-in p{color:var(--gold);font-weight:700;margin:0 0 26px}
+.btn.big{font-size:24px;min-height:64px;padding:14px 40px;box-shadow:0 12px 30px rgba(224,100,42,.4)}
+.splash-skip{display:block;margin:18px auto 0;background:none;border:0;color:var(--mut);font:600 17px "Source Sans 3",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.splash-in img{animation:none}}
 [hidden]{display:none!important}
 section.band.view{min-height:calc(100vh - 150px)}
 nav a.l[aria-current=page]{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
@@ -339,6 +348,7 @@ footer{background:var(--deep);color:var(--mut);font-size:17px;border-top:1px sol
 </form>
 </div></section>
 
+<div class="splash" id="splash" hidden role="dialog" aria-modal="true" aria-labelledby="spt"><div class="splash-in"><img src="logo.webp" alt="" width="640" height="640"><h2 id="spt">Welcome to Irish Pub</h2><p>Târgu Jiu · Calea Eroilor 1A</p><button type="button" class="btn big" id="spgo">♫ Intră în pub</button><button type="button" class="splash-skip" id="spno">Intră fără muzică</button></div></div>
 <button type="button" class="mus" id="mus" hidden aria-pressed="false"><span class="mi" aria-hidden="true">♫</span><span id="must"></span></button>
 <div id="ytp" aria-hidden="true"></div>
 <div class="callbar"><a class="btn" href="tel:+40353411040">Call</a><a class="btn o" href="#contact">Book</a><a class="btn o" href="https://m.me/irishpubtgjiu">Messenger</a></div>
@@ -428,22 +438,25 @@ window.addEventListener('hashchange',route);route();
 /* Muzică de fundal: playlist YouTube oficial. Browserele nu permit sunet fără o interacțiune, așa că pornește la primul clic sau atingere. */
 {const EN=document.documentElement.lang==='en';
 const PL=[["The Rumjacks – An Irish Pub Song",["uDYe4HxRA3Y","cyyYYhm2yzQ","-_rJGvCqink"]],["Flogging Molly – Drunken Lullabies",["89NjEeHku8o"]],["Dropkick Murphys – I'm Shipping Up to Boston",["x-64CaD8GXw","pMgHX2dhVlE"]],["The Pogues – Dirty Old Town",["WNbj-fDFgD8","T8BrSaBm7Ds"]],["The Dubliners – Whiskey in the Jar",["L__TrWhq4Uk","2okSz2v607g"]]];
-const btn=document.getElementById('mus'),lab=document.getElementById('must');
+const btn=document.getElementById('mus'),lab=document.getElementById('must');if(EN){document.getElementById('spgo').textContent='♫ Come on in';document.getElementById('spno').textContent='Enter without music'}
 let off=false;try{off=localStorage.getItem('pub-music')==='off'}catch(_){}
 let pl=null,ready=false,playing=false,si=0,vi=0,started=false;
 const label=()=>{btn.setAttribute('aria-pressed',playing);lab.textContent=playing?PL[si][0]:(EN?'Play music':'Pornește muzica')};
 const load=()=>{if(!ready)return;pl.loadVideoById(PL[si][1][vi]);pl.setVolume(45)};
 const next=()=>{si=(si+1)%PL.length;vi=0;load()};
-const start=()=>{if(!ready)return;started=true;playing=true;load();label()};
+let want=false;const start=()=>{if(!ready){want=true;return}started=true;playing=true;load();label()};
 window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('ytp',{width:1,height:1,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:0,rel:0},events:{
- onReady:()=>{ready=true;btn.hidden=false;label()},
+ onReady:()=>{ready=true;btn.hidden=false;label();if(want)start()},
  onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)next();if(e.data===YT.PlayerState.PLAYING){playing=true;label()}},
  onError:()=>{vi++;if(vi<PL[si][1].length)load();else next()}}})};
 btn.addEventListener('click',e=>{e.stopPropagation();if(!ready)return;
  document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(playing){pl.pauseVideo();playing=false;off=true}else{off=false;if(started)pl.playVideo();else start();playing=true}
  try{localStorage.setItem('pub-music',off?'off':'on')}catch(_){}label()});
-const first=e=>{if(btn.contains(e.target))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!off&&!started)start()};
-document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
+const first=e=>{if(btn.contains(e.target)||document.getElementById('splash').contains(e.target))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!off&&!started)start()};
+const sp=document.getElementById('splash');let seen=false;try{seen=sessionStorage.getItem('pub-welcome')==='1'}catch(_){}
+const spClose=m=>{sp.hidden=true;try{sessionStorage.setItem('pub-welcome','1')}catch(_){}document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(m){off=false;try{localStorage.setItem('pub-music','on')}catch(_){}start()}else{off=true}};
+if(!seen){sp.hidden=false;document.getElementById('spgo').focus();document.getElementById('spgo').addEventListener('click',()=>spClose(true));document.getElementById('spno').addEventListener('click',()=>spClose(false))}
+else{document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true)}
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);}
 </script>
 </body>
