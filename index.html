@@ -14,7 +14,7 @@
    LAYOUT: full-bleed green bands, sticky wrapping nav, hero scene, menu tabs, events board, scroller gallery, hours + contact */
 :root{color-scheme:dark;--bg:#0f3a22;--bg2:#15482b;--deep:#0a2716;--ink:#fbf9eb;--mut:#c3d1c3;--gold:#d4ac5e;--acc:#e0642a;--cream:#fbf9eb;--line:#2c6040}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
 h2{font-size:clamp(32px,4.5vw,48px);color:var(--gold)}
@@ -81,6 +81,16 @@ label{font-weight:600;font-size:15px}
 input,select,textarea{width:100%;min-height:44px;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 #ok{display:none;background:#1f4a37;border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px}
+.dd{position:relative}
+.ddm{display:none;position:absolute;top:100%;left:-12px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px 20px;gap:8px 32px;grid-template-columns:repeat(2,max-content);z-index:10;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.dd:hover .ddm,.dd:focus-within .ddm{display:grid}
+.ddm b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;color:var(--gold);font-size:18px;margin-bottom:4px}
+.ddm a{display:block;color:var(--ink);text-decoration:none;padding:6px 0;font-size:15px;min-height:32px}
+.ddm a:hover,.ddm a:focus-visible{color:var(--gold)}
+@media(max-width:700px){.ddm{position:fixed;left:8px;right:8px;top:auto;grid-template-columns:1fr 1fr;max-height:70vh;overflow:auto}}
+[hidden]{display:none!important}
+section.band.view{min-height:calc(100vh - 150px)}
+nav a.l[aria-current=page]{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
 footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 .demo{background:var(--acc);color:#1a0d04;text-align:center;font-size:14px;padding:6px 12px;font-weight:600}
 @media(max-width:760px){nav a.l{font-size:15px}}
@@ -89,7 +99,7 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#acasa"><img src="logo-sm.webp" alt="">Irish Pub</a>
-<a class="l" href="#despre">Despre</a><a class="l" href="#meniu">Meniu</a><a class="l" href="#evenimente">Evenimente</a><a class="l" href="#galerie">Galerie</a><a class="l" href="#program">Program</a><a class="l" href="#contact">Contact</a>
+<a class="l" href="#despre">Despre</a><div class="dd"><a class="l" href="#meniu" aria-haspopup="true">Meniu ▾</a><div class="ddm" id="ddm"></div></div><a class="l" href="#evenimente">Evenimente</a><a class="l" href="#galerie">Galerie</a><a class="l" href="#program">Program</a><a class="l" href="#contact">Contact</a>
 </div></nav>
 
 <header class="hero" id="acasa"><div class="hero-content band">
@@ -100,7 +110,7 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <div class="cta"><a class="btn" href="#contact">Rezervă o masă</a><a class="btn o" href="#meniu">Vezi meniul</a><a class="btn o" href="tel:+40353411040">0353 411 040</a></div>
 </div></header>
 
-<section class="band alt" id="despre"><div class="wrap two">
+<section class="band alt view" id="despre"><div class="wrap two">
 <div>
 <h2>Despre noi</h2>
 <p>Am adus în Târgu Jiu atmosfera unui pub irlandez adevărat: lemn închis la culoare, lumină caldă, bere trasă cu răbdare și oameni care se știu pe nume. Venim aici după muncă, la meci cu prietenii sau la un concert în weekend.</p>
@@ -118,7 +128,7 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 </div>
 </div></section>
 
-<section class="band" id="meniu"><div class="wrap">
+<section class="band view" id="meniu"><div class="wrap">
 <h2>Meniu</h2>
 <div class="tabs grp" id="grp"><button type="button" aria-selected="true">Mâncare</button><button type="button" aria-selected="false">Băuturi</button></div>
 <div class="tabs" role="tablist" id="tabs"></div>
@@ -126,21 +136,21 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <p class="note" id="anote" hidden>Cocktailurile, shot-urile și băuturile mixate pot conține, în funcție de rețetă, siropuri, lichioruri, frișcă, produse pe bază de lapte, nuci sau alte ingrediente alergene. Alunele și chipsurile pot conține arahide, fructe cu coajă lemnoasă, gluten sau urme ale acestora.</p><p class="note">Prețuri în lei, gramaje și alergeni conform meniului pubului. Pizza și focaccia se servesc cu ketchup și uleiuri aromate din partea casei. Recomandăm alături un Guinness și un Jameson.</p>
 </div></section>
 
-<section class="band alt" id="evenimente"><div class="wrap">
+<section class="band alt view" id="evenimente"><div class="wrap">
 <h2>Evenimente și sport live</h2>
 <p>Programul evenimentelor îl anunțăm pe <a href="https://www.facebook.com/irishpubtgjiu">Facebook</a> și <a href="https://www.instagram.com/irishpub_targujiu">Instagram</a>. Pentru meciurile mari îți recomandăm să rezervi din timp.</p>
 <div class="duo"><figure><img class="photo" src="img/p09.jpg" alt="Muzică live pe terasa pubului" loading="lazy"><figcaption>Muzică live pe terasă</figcaption></figure><figure><img class="photo" src="img/p07.jpg" alt="Prieteni ciocnind halbe de Guinness pe terasă" loading="lazy"><figcaption>Noroc, la o halbă de Guinness</figcaption></figure></div>
 <div class="ev" id="ev"></div>
 </div></section>
 
-<section class="band" id="galerie"><div class="wrap">
+<section class="band view" id="galerie"><div class="wrap">
 <h2>Galerie</h2>
 <div class="gal" id="gal" tabindex="0" aria-label="Galerie foto"></div>
 <div class="gnav"><button id="gp" aria-label="Imaginea anterioară">‹</button><button id="gn" aria-label="Imaginea următoare">›</button></div>
 
 </div></section>
 
-<section class="band dk" id="program"><div class="wrap two">
+<section class="band dk view" id="program"><div class="wrap two">
 <div>
 <h2>Program</h2>
 <p>Pentru programul de azi și rezervări, sună-ne la <a href="tel:+40353411040">0353 411 040</a> sau scrie-ne pe <a href="https://m.me/irishpubtgjiu">Messenger</a>.</p>
@@ -163,7 +173,7 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 </div>
 </div></section>
 
-<section class="band alt" id="contact"><div class="wrap two">
+<section class="band alt view" id="contact"><div class="wrap two">
 <div>
 <h2>Contact și rezervări</h2>
 <p>Sună-ne la 0353 411 040, scrie-ne pe Messenger sau lasă-ne o cerere de rezervare și revenim noi cu o confirmare.</p>
@@ -241,6 +251,12 @@ const n=new Date(),pad=x=>String(x).padStart(2,'0');
 document.getElementById('dt').value=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
 document.getElementById('yr').textContent=n.getFullYear();
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const t=`Rezervare: ${v('nm')}, ${v('pp')} persoane, ${v('dt').split('-').reverse().join('.')} ora ${v('or')}. Telefon: ${v('tl')}.${v('ms')?' '+v('ms'):''}`;const ok=document.getElementById('ok');ok.innerHTML='<p style="margin:0 0 10px">Trimite-ne cererea de mai jos pe Messenger sau sună-ne, și îți confirmăm masa.</p><p id="rt" style="margin:0 0 12px;font-weight:600"></p><div class="cta" style="margin:0"><a class="btn" href="https://m.me/irishpubtgjiu">Messenger</a><a class="btn o" href="tel:+40353411040">Sună 0353 411 040</a><button class="btn o" type="button" id="cp">Copiază textul</button></div>';document.getElementById('rt').textContent=t;ok.style.display='block';document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copiat'}catch(_){ev.target.textContent='Selectează textul de mai sus'}}});
+const GK={mancare:'Mâncare',bauturi:'Băuturi'};
+document.getElementById('ddm').innerHTML=Object.entries(GK).map(([g,t])=>`<div><b>${t}</b>${Object.keys(G2[t]).map((k,i)=>`<a href="#${g}-${i+1}">${k}</a>`).join('')}</div>`).join('');
+document.getElementById('ddm').addEventListener('click',e=>{if(e.target.tagName==='A')e.target.blur()});
+const V=['acasa','despre','meniu','evenimente','galerie','program','contact'];
+const route=()=>{const h=location.hash.slice(1);const sm=h.match(/^(mancare|bauturi)-(\d+)$/);let id=V.includes(h)?h:'acasa';if(sm){id='meniu';const g=GK[sm[1]];setG(g);const k=Object.keys(G2[g])[+sm[2]-1];if(k)show(k)}V.forEach(v=>{const el=document.getElementById(v);if(el)el.hidden=v!==id});document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
 }
 </script>
 </body>
