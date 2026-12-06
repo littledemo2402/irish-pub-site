@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irish Pub Târgu Jiu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, lively, local pub on a Friday night; friendly Romanian copy
+   IDEA: a painted pub front and its chalkboard: gilt sign, glowing windows, the board of the night
+   PICTURE: layered night street scene with the pub façade, lit windows and a pint on the sill
+   COLOUR and TYPE: taken from the logo: shamrock green ground, cream, harp gold, beard orange; Alfa Slab One sign lettering + Source Sans 3
+   LAYOUT: full-bleed green bands, sticky wrapping nav, hero scene, menu tabs, events board, scroller gallery, hours + contact */
+:root{color-scheme:dark;--bg:#0f3a22;--bg2:#15482b;--deep:#0a2716;--ink:#fbf9eb;--mut:#c3d1c3;--gold:#d4ac5e;--acc:#e0642a;--cream:#fbf9eb;--line:#2c6040}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.5vw,48px);color:var(--gold)}
+h3{font-size:22px}
+p{max-width:68ch}
+a{color:var(--gold)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}.dk{background:var(--deep)}
+nav{position:sticky;top:0;z-index:5;background:rgba(8,28,22,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+.brand{font-size:22px;color:var(--gold);margin:0 auto 0 0;text-decoration:none;display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:50%;background:var(--cream)}
+.logo{background:var(--cream);border-radius:28px;padding:clamp(10px,2vw,24px);box-shadow:0 0 0 6px var(--gold),0 24px 60px rgba(0,0,0,.45);max-width:520px;margin:0 auto}.logo img{width:100%;height:auto;display:block}
+nav a.l{color:var(--ink);text-decoration:none;padding:10px 4px;font-weight:600;font-size:16px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--acc);color:#1a0d04;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--ink)}
+.hero h1 span{display:block;color:var(--gold);font-size:.5em;margin-top:.25em}
+.hero .lead{font-size:19px;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.scene{width:100%;height:auto;display:block;border-radius:18px}
+.win{animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.78}}
+@media(prefers-reduced-motion:reduce){.win{animation:none}html{scroll-behavior:auto}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.fact{border-top:2px solid var(--gold);padding-top:10px}
+.fact b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;color:var(--gold)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1404}
+.board{background:radial-gradient(ellipse at center,#fbf6e4 0%,#efe3c2 70%,#dccb9c 100%);color:#2a1d10;border-radius:6px;padding:clamp(22px,4vw,48px);box-shadow:0 0 0 2px #b89a5e,0 18px 50px rgba(0,0,0,.45);position:relative}.board::before,.board::after{content:"";position:absolute;left:-10px;right:-10px;height:22px;border-radius:11px;background:linear-gradient(#e6d6ab,#bfa36a 60%,#8f7444)}.board::before{top:-14px}.board::after{bottom:-14px}.board h3{font-family:"Alfa Slab One",serif;color:#1f5a32;text-align:center;font-size:clamp(26px,3.5vw,36px);margin:0 0 14px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:6px 48px;list-style:none;margin:0;padding:0}
+.items li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed #b9a272}
+.items .n{font-weight:700}.items small{display:block;color:#6b5636;font-size:14px}.items .g{color:#6b5636;font-size:14px;white-space:nowrap;margin-left:auto}.items .g+.p{margin-left:0}
+.items .p{margin-left:auto;white-space:nowrap;color:#1f5a32;font-weight:700;min-width:4.2em;text-align:right}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card .d{font-family:"Alfa Slab One",serif;color:var(--acc);font-size:20px}
+.card p{margin:.3em 0 0;color:var(--mut)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(78%,360px);scroll-snap-align:start;margin:0}
+.gal img,.photo{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:14px;background:var(--deep)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:0 0 22px}.duo figure{margin:0}.duo figcaption{font-size:15px;color:var(--mut);margin-top:6px}
+.gal figcaption{font-size:15px;color:var(--mut);margin-top:6px}
+.gnav{display:flex;gap:10px;margin-top:12px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:20px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+tr.today td{color:var(--acc)}
+.map{width:100%;height:auto;display:block;border-radius:14px;background:#183f31}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:15px}
+input,select,textarea{width:100%;min-height:44px;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+#ok{display:none;background:#1f4a37;border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px}
+footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+.demo{background:var(--acc);color:#1a0d04;text-align:center;font-size:14px;padding:6px 12px;font-weight:600}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{order:2}nav a.l{font-size:15px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#acasa"><img src="logo-sm.webp" alt="">Irish Pub</a>
+<a class="l" href="#despre">Despre</a><a class="l" href="#meniu">Meniu</a><a class="l" href="#evenimente">Evenimente</a><a class="l" href="#galerie">Galerie</a><a class="l" href="#program">Program</a><a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band" id="acasa"><div class="wrap hero">
+<div>
+<h1>Irish Pub <span>Târgu Jiu</span></h1>
+<p class="lead">Mâncare tradițională autentică și băuturi pentru toate gusturile, într-un vibe prietenos. Ciolan fiert în Guinness, Fish & Chips, platouri de împărțit, muzică live și meciurile mari pe ecran.</p>
+<p style="font-weight:600">Calea Eroilor 1A, Târgu Jiu</p>
+<div class="cta"><a class="btn" href="#contact">Rezervă o masă</a><a class="btn o" href="#meniu">Vezi meniul</a><a class="btn o" href="tel:+40353411040">0353 411 040</a></div>
+</div>
+<div class="pic">
+<div class="logo"><img src="logo.webp" alt="Logo Irish Pub Târgu Jiu: un spiriduș cu barbă roșcată, halbă de stout și harpă" width="640" height="640"></div>
+</div>
+</div></header>
+
+<section class="band alt" id="despre"><div class="wrap two">
+<div>
+<h2>Despre noi</h2>
+<p>Am adus în Târgu Jiu atmosfera unui pub irlandez adevărat: lemn închis la culoare, lumină caldă, bere trasă cu răbdare și oameni care se știu pe nume. Venim aici după muncă, la meci cu prietenii sau la un concert în weekend.</p>
+<p>Pe lângă clasicele stout și ale irlandeze, avem bere artizanală românească, o selecție de whiskey și o bucătărie simplă și sățioasă, bună de împărțit la masă.</p>
+</div>
+<div>
+<img class="photo" src="img/p10.jpg" alt="Echipa pubului cu pălării verzi, lângă barul-butoi Irish Pub" loading="lazy" width="1200" height="806">
+<h3 style="margin-top:24px">De ce să treci pe la noi</h3>
+<div class="facts">
+<div class="fact"><b>Draft</b>Stout, ale și lager la halbă</div>
+<div class="fact"><b>Whiskey</b>Selecție irlandeză și scoțiană</div>
+<div class="fact"><b>Live</b>Muzică în weekend</div>
+<div class="fact"><b>Sport</b>Fotbal, rugby și Formula 1 pe ecran mare</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="meniu"><div class="wrap">
+<h2>Meniu</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="board"><h3 id="bt"></h3><ul class="items" id="items"></ul></div>
+<p class="note" id="dnote" hidden></p><p class="note">Băuturile, de la Guinness la halbă la whiskey și cafea, le găsești la bar. Întreabă ospătarul de oferta zilei.</p><p class="note">Prețuri în lei, gramajele conform meniului pubului.</p>
+</div></section>
+
+<section class="band alt" id="evenimente"><div class="wrap">
+<h2>Evenimente și sport live</h2>
+<p>Programul evenimentelor îl anunțăm pe <a href="https://www.facebook.com/irishpubtgjiu">Facebook</a> și <a href="https://www.instagram.com/irishpub_targujiu">Instagram</a>. Pentru meciurile mari îți recomandăm să rezervi din timp.</p>
+<div class="duo"><figure><img class="photo" src="img/p09.jpg" alt="Muzică live pe terasa pubului" loading="lazy"><figcaption>Muzică live pe terasă</figcaption></figure><figure><img class="photo" src="img/p07.jpg" alt="Prieteni ciocnind halbe de Guinness pe terasă" loading="lazy"><figcaption>Noroc, la o halbă de Guinness</figcaption></figure></div>
+<div class="ev" id="ev"></div>
+</div></section>
+
+<section class="band" id="galerie"><div class="wrap">
+<h2>Galerie</h2>
+<div class="gal" id="gal" tabindex="0" aria-label="Galerie foto"></div>
+<div class="gnav"><button id="gp" aria-label="Imaginea anterioară">‹</button><button id="gn" aria-label="Imaginea următoare">›</button></div>
+
+</div></section>
+
+<section class="band dk" id="program"><div class="wrap two">
+<div>
+<h2>Program</h2>
+<p>Pentru programul de azi și rezervări, sună-ne la <a href="tel:+40353411040">0353 411 040</a> sau scrie-ne pe <a href="https://m.me/irishpubtgjiu">Messenger</a>.</p>
+</div>
+<div>
+<h2>Cum ne găsești</h2>
+<svg class="map" viewBox="0 0 520 300" role="img" aria-label="Hartă schematică: Irish Pub pe Calea Eroilor 1A">
+<rect width="520" height="300" fill="#183f31"/>
+<path d="M0 230 C120 210 200 260 320 240 S470 200 520 215" stroke="#2f6f8f" stroke-width="18" fill="none" opacity=".7"/>
+<g stroke="#2a5c49" stroke-width="10" fill="none"><path d="M0 120 H520"/><path d="M180 0 V300"/><path d="M360 0 V300"/><path d="M60 0 L300 300"/></g>
+<rect x="390" y="30" width="100" height="70" rx="8" fill="#245a3f"/>
+<text x="440" y="70" text-anchor="middle" font-size="13" fill="#b9c7bd" font-family="Source Sans 3,sans-serif">Parc</text>
+<circle cx="270" cy="120" r="34" fill="#f07a2c" opacity=".25"/>
+<path d="M270 76 c-17 0 -28 12 -28 27 c0 21 28 45 28 45 s28 -24 28 -45 c0 -15 -11 -27 -28 -27z" fill="#f07a2c"/>
+<circle cx="270" cy="103" r="10" fill="#08140f"/>
+<text x="270" y="176" text-anchor="middle" font-size="15" fill="#f3efe4" font-family="Source Sans 3,sans-serif" font-weight="700">Irish Pub · Calea Eroilor 1A</text><text x="20" y="112" font-size="13" fill="#b9c7bd" font-family="Source Sans 3,sans-serif">Calea Eroilor</text>
+<text x="20" y="282" font-size="13" fill="#b9c7bd" font-family="Source Sans 3,sans-serif">Râul Jiu</text>
+</svg>
+<p><b>Calea Eroilor 1A, Târgu Jiu, Gorj</b><br><a href="https://www.google.com/maps/search/?api=1&query=Irish+Pub+Calea+Eroilor+1A+T%C3%A2rgu+Jiu">Deschide în Google Maps</a></p>
+</div>
+</div></section>
+
+<section class="band alt" id="contact"><div class="wrap two">
+<div>
+<h2>Contact și rezervări</h2>
+<p>Sună-ne la 0353 411 040, scrie-ne pe Messenger sau lasă-ne o cerere de rezervare și revenim noi cu o confirmare.</p>
+<p><b>Adresă:</b> Calea Eroilor 1A, Târgu Jiu<br>
+<b>Telefon:</b> <a href="tel:+40353411040">0353 411 040</a><br>
+<b>Email:</b> <a href="mailto:contact@irish-pub.ro">contact@irish-pub.ro</a><br>
+<b>Web:</b> irish-pub.ro<br>
+<b>Social:</b> <a href="https://www.facebook.com/irishpubtgjiu">Facebook</a> · <a href="https://www.instagram.com/irishpub_targujiu">Instagram @irishpub_targujiu</a> · <a href="https://www.tiktok.com/@irishpub_targujiu8">TikTok @irishpub_targujiu8</a><br><b>Messenger:</b> <a href="https://m.me/irishpubtgjiu">Scrie-ne pe Messenger</a></p>
+</div>
+<form id="f">
+<div><label for="nm">Nume</label><input id="nm" required autocomplete="name"></div>
+<div class="row">
+<div><label for="dt">Data</label><input id="dt" type="date" required></div>
+<div><label for="or">Ora</label><input id="or" type="time" value="19:00" required></div>
+<div><label for="pp">Persoane</label><select id="pp"></select></div>
+</div>
+<div><label for="tl">Telefon</label><input id="tl" type="tel" required autocomplete="tel"></div>
+<div><label for="ms">Mesaj (opțional)</label><textarea id="ms" rows="3" placeholder="De ex. masă pentru meciul de sâmbătă"></textarea></div>
+<button class="btn" type="submit">Pregătește rezervarea</button>
+<div id="ok" role="status"></div>
+</form>
+</div></section>
+
+<footer class="band"><div class="wrap two">
+<div><span class="brand" style="font-size:20px"><img src="logo-sm.webp" alt="">Irish Pub Târgu Jiu</span><p>Calea Eroilor 1A, Târgu Jiu · <a href="tel:+40353411040">0353 411 040</a> · irish-pub.ro<br>Consumul de alcool este interzis minorilor sub 18 ani. Bea responsabil.</p></div>
+<div><p>© <span id="yr"></span> Irish Pub Târgu Jiu. Toate drepturile rezervate.</p></div>
+</div></footer>
+
+<script>
+{
+const M={
+ "Gustări calde":[["Cașcaval pane","","100 g","8"],["Bulete de cașcaval","","100 g","8"],["Nachos cu sos salsa","","125 g + sos","7"],["Inele de ceapă pane","","100 g","5"],["Fish fingers","","100 g","6"],["Inele de calamar","","100 g","8"],["Șnițel Irish Pub","piept de curcan umplut cu cașcaval","100 g","8"],["Mămăliguță cu brânză și smântână","","","12"]],
+ "Platouri alese":[["Platoul păcătosului","cârnați garnitură, mușchi garnitură, costiță, ouă ochiuri, cartofi speciali, ceapă caramelizată","500 g","20"],["Platou fructe de mare","caracatiță, sepie, calamar, creveți, midii, sos roșii","250 g","25"],["Platou brânzeturi","telemea de oaie, telemea de vacă, cașcaval, gorgonzola, emmentaler, mozzarella, stafide, nuci","300 g","30"],["Platou mixgrill","antricot de vită, ceafă afumată, piept de pui, cârnați garnitură","800 g","45"]],
+ "Specialități":[["Ciolan afumat fiert în bere Guinness cu fasole picantă","","300 g / 200 g","20"],["Aripioare picante cu cartofi pai și mujdei","","200 g / 200 g","15"],["Molly Malone beef tenderloin","mușchi de vită cu sos de vin roșu și cartofi pai","150 g / 200 g","30"],["Mușchi de vită cu sos gorgonzola și ciuperci umplute","","150 g / 100 g / 200 g","35"],["Antricot de vită cu baby carrots, broccoli și cartofi natur","","150 g / 200 g","20"],["Fish & Chips","cod pane, cartofi speciali, sos tartar, mazăre și lămâie","150 g / 200 g","20"],["Șalău la grătar cu legume sote","broccoli, morcovi, ciuperci și lămâie","150 g / 200 g","20"],["Paella","orez, mazăre, fructe de mare","250 g","10"],["Garnitură","cârnați, mușchi, costiță","250 g","16"],["Fondue de cașcaval","","200 g","15"]],
+ "Grill":[["Piept de pui","","150 g","10"],["Ceafă de porc","","150 g","15"],["Mușchi de vită","","150 g","25"],["Antricot de vită","","150 g","14"],["Șalău","","150 g","14"],["Cârnați garnitură","","100 g","6"],["Mușchi garnitură","","100 g","8"],["Costiță garnitură","","100 g","7"]],
+ "Garnituri":[["Cartofi speciali","","200 g","8"],["Cartofi țărănești","","200 g","8"],["Piure de cartofi","","200 g","6"],["Cartofi natur","","200 g","5"],["Cartofi pai","","200 g","5"],["Mămăligă","","200 g","4"],["Ciuperci pane","","200 g","8"],["Iahnie de fasole","","200 g","8"],["Spanac cu usturoi și smântână","","200 g","8"],["Legume sote","broccoli, morcovi, ciuperci","200 g","7"]],
+ "Salate":[["Salată de sezon","roșii, castraveți, ardei gras","200 g","5"],["Salată verde cu dressing de lămâie","","200 g","5"],["Salată de castraveți acri","","200 g","5"],["Salată de murături asortate","","200 g","5"],["Salată de ardei copți","","200 g","6"],["Salată de gogoșari","","200 g","6"]],
+ "Sosuri":[["Sos tartar","","50 g","2"],["Sos gorgonzola","","50 g","2"],["Sos salsa","","50 g","1"],["Sos de usturoi","","50 g","1"],["Mujdei țărănesc","","100 g","1"]],
+ "Te miri ce":[["Roșie","","","1"],["Unt","","","1"],["Dulceață","","","2"],["Brioșă","","","1,5"],["Ou fiert","","","2"],["Ceapă","","","0,5"],["Telemea de oaie","","50 g","3"],["Telemea de vacă","","50 g","3"],["Bacon","","50 g","2,5"],["Pâine","","100 g","1"],["Ardei iute","","","1"],["Smântână","","50 g","2"],["Hrean","","","1,5"]],
+ "Deserturi":[["Cupcakes","","","3"],["Clătite cu Finetti","","","6"],["Clătite cu dulceață","","","6"],["Clătite cu banane și Finetti","","","8"]]
+};
+const tabs=document.getElementById('tabs'),items=document.getElementById('items');
+const show=k=>{document.getElementById('bt').textContent=k;[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));items.innerHTML=M[k].map(([n,d,g,p])=>`<li><div><span class="n">${n}</span>${d?`<small>${d}</small>`:''}</div>${g?`<span class="g">${g}</span>`:''}<span class="p">${p} ${p==='1'?'leu':'lei'}</span></li>`).join('');document.getElementById('dnote').hidden=!k.startsWith('Băuturi')};
+document.getElementById('bt').textContent='';tabs.innerHTML=Object.keys(M).map(k=>`<button role="tab" type="button">${k}</button>`).join('');
+tabs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)});
+show(Object.keys(M)[0]);
+
+const E=[["Live","Muzică live","Concerte pe terasă și în pub. Anunțăm fiecare seară pe Facebook și Instagram."],["Sport","Meciuri pe ecran","Fotbal, rugby și alte meciuri mari, cu prietenii și o halbă rece."],["Martie","Ziua Sfântului Patrick","Cea mai verde seară a anului: pălării verzi, trifoi pictat și Guinness."]];
+document.getElementById('ev').innerHTML=E.map(([d,t,x])=>`<div class="card"><div class="d">${d}</div><h3>${t}</h3><p>${x}</p></div>`).join('');
+
+const G=[["p10","Echipa noastră, la barul-butoi"],["p09","Muzică live pe terasă"],["p07","Noroc, cu Guinness"],["p12","Halba perfectă de Guinness"],["p02","Trifoi pictat, de ziua lui Arthur"],["p04","Terasa, într-o după-amiază de sărbătoare"],["p11","Tatuaje temporare cu trifoi"],["p06","Fața în culorile Irlandei"],["p01","Pălăria verde, obligatorie"],["p03","Pe terasă, la soare"],["p08","Prieteni la masă"],["p00","Pictură pe mână"],["p05","Machiaj de petrecere"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=G.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+
+
+document.getElementById('pp').innerHTML=Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('')+'<option>12+</option>';
+document.getElementById('pp').value='4';
+const n=new Date(),pad=x=>String(x).padStart(2,'0');
+document.getElementById('dt').value=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
+document.getElementById('yr').textContent=n.getFullYear();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const t=`Rezervare: ${v('nm')}, ${v('pp')} persoane, ${v('dt').split('-').reverse().join('.')} ora ${v('or')}. Telefon: ${v('tl')}.${v('ms')?' '+v('ms'):''}`;const ok=document.getElementById('ok');ok.innerHTML='<p style="margin:0 0 10px">Trimite-ne cererea de mai jos pe Messenger sau sună-ne, și îți confirmăm masa.</p><p id="rt" style="margin:0 0 12px;font-weight:600"></p><div class="cta" style="margin:0"><a class="btn" href="https://m.me/irishpubtgjiu">Messenger</a><a class="btn o" href="tel:+40353411040">Sună 0353 411 040</a><button class="btn o" type="button" id="cp">Copiază textul</button></div>';document.getElementById('rt').textContent=t;ok.style.display='block';document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copiat'}catch(_){ev.target.textContent='Selectează textul de mai sus'}}});
+}
+</script>
+</body>
+</html>
