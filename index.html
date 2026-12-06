@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
+<link rel="alternate" hreflang="en" href="https://irish-pub.ro/en.html">
+<link rel="alternate" hreflang="ro" href="https://irish-pub.ro/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Irish Pub Târgu Jiu</title>
@@ -115,6 +117,13 @@ iframe.map{width:100%;aspect-ratio:16/10;border:0;border-radius:14px;background:
 .open{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--bg2);margin:0 0 12px}
 .open::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,#9aa)}
 .open.on{--dot:#4cd07a}.open.off{--dot:#e0642a}
+.lang{border:2px solid var(--gold);border-radius:999px;padding:6px 12px!important;line-height:1}
+.cal{display:grid;gap:12px;margin:8px 0 28px}
+.ce{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.ce .dt{text-align:center;min-width:64px;border-right:2px solid var(--gold);padding-right:16px}
+.ce .dt b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:32px;color:var(--gold);line-height:1}
+.ce .dt span{font-size:14px;text-transform:lowercase;color:var(--mut)}
+.ce h4{margin:0;font-size:19px}.ce p{margin:2px 0 0;color:var(--mut)}
 [hidden]{display:none!important}
 section.band.view{min-height:calc(100vh - 150px)}
 nav a.l[aria-current=page]{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
@@ -126,7 +135,7 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#acasa"><img src="logo-sm.webp" alt="">Irish Pub</a>
-<a class="l" href="#despre">Despre</a><div class="dd"><a class="l" href="#meniu" aria-haspopup="true">Meniu ▾</a><div class="ddm" id="ddm"></div></div><a class="l" href="#evenimente">Evenimente</a><a class="l" href="#sfpatrick">Sf. Patrick</a><a class="l" href="#galerie">Galerie</a><a class="l" href="#program">Program</a><a class="l" href="#contact">Contact</a>
+<a class="l" href="#despre">Despre</a><div class="dd"><a class="l" href="#meniu" aria-haspopup="true">Meniu ▾</a><div class="ddm" id="ddm"></div></div><a class="l" href="#evenimente">Evenimente</a><a class="l" href="#sfpatrick">Sf. Patrick</a><a class="l" href="#galerie">Galerie</a><a class="l" href="#program">Program</a><a class="l" href="#contact">Contact</a><a class="l lang" href="en.html" hreflang="en" lang="en">EN</a>
 </div></nav>
 
 <header class="hero" id="acasa"><div class="hero-content band">
@@ -141,16 +150,16 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <div>
 <h2>Despre noi</h2>
 <p>Am adus în Târgu Jiu atmosfera unui pub irlandez adevărat: lemn închis la culoare, lumină caldă, bere trasă cu răbdare și oameni care se știu pe nume. Venim aici după muncă, la meci cu prietenii sau la un concert în weekend.</p>
-<p>Pe lângă clasicele stout și ale irlandeze, avem bere artizanală românească, o selecție de whiskey și o bucătărie simplă și sățioasă, bună de împărțit la masă.</p>
+<p>Avem Guinness și Amstel la draught, o listă bogată de beri la sticlă, whiskey irlandez, american și scoțian, cocktailuri și o bucătărie simplă și sățioasă, bună de împărțit la masă.</p>
 </div>
 <div>
 <img class="photo" src="img/p10.jpg" alt="Echipa pubului cu pălării verzi, lângă barul-butoi Irish Pub" loading="lazy" width="1200" height="806">
 <h3 style="margin-top:24px">De ce să treci pe la noi</h3>
 <div class="facts">
-<div class="fact"><b>Draft</b>Stout, ale și lager la halbă</div>
-<div class="fact"><b>Whiskey</b>Selecție irlandeză și scoțiană</div>
-<div class="fact"><b>Live</b>Muzică în weekend</div>
-<div class="fact"><b>Sport</b>Fotbal, rugby și Formula 1 pe ecran mare</div>
+<div class="fact"><b>Draught</b>Guinness și Amstel la halbă</div>
+<div class="fact"><b>Whiskey</b>Irlandez, american și scoțian</div>
+<div class="fact"><b>Live</b>Muzică live și seri tematice</div>
+<div class="fact"><b>Sport</b>Meciurile mari pe ecran</div>
 </div>
 </div>
 </div></section>
@@ -166,6 +175,8 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <section class="band alt view" id="evenimente"><div class="wrap">
 <h2>Evenimente și sport live</h2>
 <p>Programul evenimentelor îl anunțăm pe <a href="https://www.facebook.com/irishpubtgjiu">Facebook</a> și <a href="https://www.instagram.com/irishpub_targujiu">Instagram</a>. Pentru meciurile mari îți recomandăm să rezervi din timp.</p>
+<h3>Calendar</h3>
+<div class="cal" id="cal"><p class="note">Se încarcă…</p></div>
 <div class="duo"><figure><img class="photo" src="img/p09.jpg" alt="Muzică live pe terasa pubului" loading="lazy"><figcaption>Muzică live pe terasă</figcaption></figure><figure><img class="photo" src="img/p07.jpg" alt="Prieteni ciocnind halbe de Guinness pe terasă" loading="lazy"><figcaption>Noroc, la o halbă de Guinness</figcaption></figure></div>
 <div class="ev" id="ev"></div>
 <div class="card priv"><h3>Petreceri private și grupuri</h3><p>Aniversări, ieșiri cu colegii, petreceri de echipă sau meciuri urmărite în grup. Spune-ne câți sunteți și ce vă doriți, iar noi pregătim masa, meniul și băuturile.</p><div class="cta"><a class="btn" href="tel:+40353411040">Sună 0353 411 040</a><a class="btn o" href="https://m.me/irishpubtgjiu">Scrie-ne pe Messenger</a></div></div>
@@ -224,7 +235,6 @@ footer{background:var(--deep);color:var(--mut);font-size:15px;border-top:1px sol
 <p>Sună-ne la 0353 411 040, scrie-ne pe Messenger sau lasă-ne o cerere de rezervare și revenim noi cu o confirmare.</p>
 <p><b>Adresă:</b> Calea Eroilor 1A, Târgu Jiu<br>
 <b>Telefon:</b> <a href="tel:+40353411040">0353 411 040</a><br>
-<b>Email:</b> <a href="mailto:contact@irish-pub.ro">contact@irish-pub.ro</a><br>
 <b>Web:</b> irish-pub.ro<br>
 <b>Social:</b> <a href="https://www.facebook.com/irishpubtgjiu">Facebook</a> · <a href="https://www.instagram.com/irishpub_targujiu">Instagram @irishpub_targujiu</a> · <a href="https://www.tiktok.com/@irishpub_targujiu8">TikTok @irishpub_targujiu8</a><br><b>Messenger:</b> <a href="https://m.me/irishpubtgjiu">Scrie-ne pe Messenger</a></p>
 </div>
@@ -280,7 +290,7 @@ document.getElementById('bt').textContent='';const grp=document.getElementById('
 tabs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)});
 setG('Mâncare');
 
-const E=[["Live","Muzică live","Concerte pe terasă și în pub. Anunțăm fiecare seară pe Facebook și Instagram."],["Sport","Meciuri pe ecran","Fotbal, rugby și alte meciuri mari, cu prietenii și o halbă rece."],["17 martie","Ziua Sfântului Patrick","Cea mai verde seară a anului. Află povestea și ce pregătim pe pagina Sf. Patrick."]];
+const E=[["Live","Muzică live","Concerte pe terasă și în pub. Anunțăm fiecare seară pe Facebook și Instagram."],["Sport","Meciuri pe ecran","Meciurile mari, urmărite cu prietenii și o halbă rece."],["17 martie","Ziua Sfântului Patrick","Cea mai verde seară a anului. Află povestea și ce pregătim pe pagina Sf. Patrick."]];
 document.getElementById('ev').innerHTML=E.map(([d,t,x])=>`<div class="card"><div class="d">${d}</div><h3>${t}</h3><p>${x}</p></div>`).join('');
 
 const G=[["p10","Echipa noastră, la barul-butoi"],["p09","Muzică live pe terasă"],["p07","Noroc, cu Guinness"],["p12","Halba perfectă de Guinness"],["p02","Trifoi pictat, de ziua lui Arthur"],["p04","Terasa, într-o după-amiază de sărbătoare"],["p11","Tatuaje temporare cu trifoi"],["p06","Fața în culorile Irlandei"],["p01","Pălăria verde, obligatorie"],["p03","Pe terasă, la soare"],["p08","Prieteni la masă"],["p00","Pictură pe mână"],["p05","Machiaj de petrecere"]];
@@ -298,6 +308,15 @@ const n=new Date(),pad=x=>String(x).padStart(2,'0');
 document.getElementById('dt').value=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
 document.getElementById('yr').textContent=n.getFullYear();
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const t=`Rezervare: ${v('nm')}, ${v('pp')} persoane, ${v('dt').split('-').reverse().join('.')} ora ${v('or')}. Telefon: ${v('tl')}.${v('ms')?' '+v('ms'):''}`;const ok=document.getElementById('ok');ok.innerHTML='<p style="margin:0 0 10px">Trimite-ne cererea de mai jos pe Messenger sau sună-ne, și îți confirmăm masa.</p><p id="rt" style="margin:0 0 12px;font-weight:600"></p><div class="cta" style="margin:0"><a class="btn" href="https://m.me/irishpubtgjiu">Messenger</a><a class="btn o" href="tel:+40353411040">Sună 0353 411 040</a><button class="btn o" type="button" id="cp">Copiază textul</button></div>';document.getElementById('rt').textContent=t;ok.style.display='block';document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(t);ev.target.textContent='Copiat'}catch(_){ev.target.textContent='Selectează textul de mai sus'}}});
+const LANG=document.documentElement.lang||'ro';
+const MON={ro:['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}[LANG];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const calR=list=>{const t=new Date(),td=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+const up=(Array.isArray(list)?list:[]).filter(e=>e&&e.data>=td).sort((a,b)=>(a.data+(a.ora||'')).localeCompare(b.data+(b.ora||'')));
+const el=document.getElementById('cal');
+if(!up.length){el.innerHTML=LANG==='en'?'<p class="note">No events announced yet. Follow us on Facebook and Instagram for the latest.</p>':'<p class="note">Niciun eveniment anunțat încă. Urmărește-ne pe Facebook și Instagram.</p>';return}
+el.innerHTML=up.map(e=>{const [y,m,d]=e.data.split('-');const ti=LANG==='en'&&e.titlu_en?e.titlu_en:e.titlu;const de=LANG==='en'&&e.descriere_en?e.descriere_en:e.descriere;return `<div class="ce"><div class="dt"><b>${+d}</b><span>${MON[+m-1]} ${esc(y)}</span></div><div><h4>${esc(ti)}${e.ora?` · ${esc(e.ora)}`:''}</h4>${de?`<p>${esc(de)}</p>`:''}</div></div>`}).join('')};
+fetch('events.json',{cache:'no-store'}).then(r=>r.json()).then(calR).catch(()=>calR([]));
 const cd=()=>{const t=new Date();t.setHours(0,0,0,0);let y=t.getFullYear(),d=new Date(y,2,17);if(t>d)d=new Date(y+1,2,17);const n=Math.round((d-t)/864e5);document.getElementById('count').innerHTML=n===0?'<b>Azi!</b> <span>Sláinte!</span>':`<b>${n}</b> <span>${n===1?'zi':'zile'} până la Sf. Patrick</span>`};cd();
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 gal.addEventListener('click',e=>{if(e.target.tagName==='IMG'){lbi.src=e.target.src;lbi.alt=e.target.alt;lb.hidden=false}});
